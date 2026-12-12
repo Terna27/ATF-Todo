@@ -1,0 +1,150 @@
+/* Cadre Todo: final responsive overrides, loaded after page-specific CSS. */
+html { min-width: 0; }
+body { min-width: 0; min-height: 100vh; min-height: 100dvh; }
+body:not(.dashboard-page) {
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(.75rem, 3vw, 1.5rem);
+}
+body:not(.dashboard-page) > main {
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(1rem, 5vw, 2.5rem);
+}
+main, form, form > div, fieldset { min-width: 0; }
+input, select, textarea, button, img, video, svg { max-width: 100%; }
+textarea, select { font: inherit; width: 100%; }
+button, a { overflow-wrap: anywhere; }
+
+.dashboard-page .dashboard-main,
+.dashboard-page .dashboard {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.dashboard-page .dashboard {
+  grid-template-columns: clamp(12rem, 20vw, 16.25rem) minmax(0, 1fr);
+  align-items: start;
+}
+.dashboard .sidebar {
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: clamp(1rem, 2vw, 2rem) clamp(.75rem, 1.5vw, 1.25rem);
+}
+.dashboard .sidebar-brand, .dashboard .sidebar-nav, .dashboard .sidebar-footer {
+  min-width: 0;
+  flex-shrink: 0;
+}
+.dashboard .sidebar-footer { padding-top: .5rem; }
+.dashboard .dashboard-content {
+  min-width: 0;
+  width: 100%;
+  padding: clamp(1rem, 2.8vw, 2.5rem) clamp(.75rem, 3vw, 3rem);
+}
+.dashboard-content :where(section, header, article, form, details, .item-list,
+  .list-dropdowns, .all-lists-content, .item-content, .item-actions,
+  .list-management, .section-heading, .stat-card) { min-width: 0; max-width: 100%; }
+.dashboard-content :where(h1, h2, h3, p, .item-text, .list-dropdown-name) {
+  overflow-wrap: anywhere;
+}
+.dashboard-content .topbar,
+.dashboard-content .section-heading { flex-wrap: wrap; }
+.dashboard-content .topbar > *, .dashboard-content .section-heading > * { min-width: 0; max-width: 100%; }
+.dashboard-content .welcome-section { padding: clamp(1rem, 3vw, 2.6rem); }
+.dashboard-content .welcome-section h1,
+.dashboard-content .welcome-section h2 { font-size: clamp(1.4rem, 2.8vw, 2.2rem); }
+.dashboard-content .task-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard-content .list-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.dashboard-content .item-card { flex-wrap: wrap; }
+.dashboard-content .item-content { flex: 1 1 14rem; }
+.dashboard-content .item-content > form { flex: 0 0 auto; }
+.dashboard-content .item-text { min-width: 0; }
+.dashboard-content .item-actions { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; }
+.dashboard-content .list-management-section {
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border-radius: var(--radius-md, 1rem);
+  margin-bottom: 1.5rem;
+}
+.dashboard-content .add-task-form { grid-template-columns: minmax(0, 1fr) auto; }
+.dashboard-content .add-task-form label, .dashboard-content .add-task-form .errorlist { grid-column: 1 / -1; }
+
+/* The viewport, not the device type, determines the layout. */
+@media (max-width: 900px) {
+  .dashboard-page .dashboard { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .dashboard .sidebar {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand logout" "nav nav";
+    align-items: center;
+    gap: .5rem .75rem;
+    width: 100%;
+    height: auto;
+    padding: .75rem clamp(.75rem, 3vw, 1.5rem);
+    border-right: 0;
+    overflow: visible;
+  }
+  .dashboard .sidebar-brand { grid-area: brand; margin: 0; padding: 0; font-size: clamp(1.1rem, 3vw, 1.3rem); }
+  .dashboard .sidebar-nav {
+    grid-area: nav;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: .4rem;
+    overflow: visible;
+    padding: 0;
+  }
+  .dashboard .sidebar-nav .nav-link { flex: 1 1 8rem; width: auto; min-width: 0; white-space: normal; }
+  .dashboard .sidebar-footer { grid-area: logout; margin: 0; padding: 0; }
+  .dashboard .sidebar-footer button { width: auto; min-width: 0; }
+  .dashboard .sidebar .nav-link:hover { transform: none; }
+  .dashboard-content .task-stats { gap: .65rem; }
+}
+@media (max-width: 600px) {
+  .dashboard .dashboard-content { padding: .85rem .75rem 1.5rem; }
+  .dashboard-content .topbar { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .dashboard-content .welcome-section { margin: 1rem 0; }
+  .dashboard-content :is(.task-overview, .task-list-section, .task-form-section, .list-management-section) {
+    padding: clamp(.75rem, 3vw, 1.15rem);
+    margin-bottom: 1rem;
+  }
+  .dashboard-content .task-stats { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-content .task-stats .stat-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    padding: .8rem;
+  }
+  .dashboard-content .task-stats .stat-card span { margin: 0; min-width: 0; }
+  .dashboard-content .item-card { flex-direction: column; align-items: stretch; gap: .65rem; padding: .85rem; }
+  .dashboard-content .item-content { flex: 0 1 auto; width: 100%; align-items: flex-start; }
+  .dashboard-content .item-actions { width: 100%; }
+  .dashboard-content .add-task-form { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-content .add-task-form .primary-button { width: 100%; }
+  .dashboard-content .list-management { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .dashboard-content .list-dropdown { padding: .85rem; gap: .5rem; }
+  .dashboard-content .empty-state { padding: 1.5rem .75rem; }
+}
+@media (max-width: 360px) {
+  .dashboard .sidebar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "nav" "logout"; }
+  .dashboard .sidebar-footer button { width: 100%; }
+  .dashboard-content .my-lists-section .section-heading { flex-direction: column; align-items: stretch; gap: .65rem; }
+  .dashboard-content .item-content { flex-wrap: wrap; }
+  .dashboard-content .item-text { flex-basis: 100%; }
+}
+@media (max-height: 600px) and (min-width: 901px) {
+  .dashboard .sidebar { padding-top: .75rem; padding-bottom: .75rem; }
+  .dashboard .sidebar-brand { margin-bottom: 1rem; }
+  .dashboard .dashboard-content { padding-top: 1rem; }
+}
+@media (pointer: coarse), (max-width: 600px) {
+  button, .dashboard-content :is(.primary-link, .back-link, .edit-link, .secondary-link, .danger-link),
+  .dashboard .sidebar-nav .nav-link { min-height: 44px; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), textarea, select { font-size: max(1rem, 16px); }
+}
