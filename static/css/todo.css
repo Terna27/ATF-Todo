@@ -2149,5 +2149,21 @@ summary:focus-visible {
     font-size: 11px;
   }
 }
+/* Due dates */
+.item-due-date {
+  display: block;
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 4px;
+}
 
+.item-due-date.overdue {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.item-card.item-overdue {
+  border-left: 4px solid #b91c1c;
+  background-color: #fef2f2;
+}
 
