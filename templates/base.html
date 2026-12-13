@@ -9,16 +9,22 @@
 
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/todo.css' %}">
+
   {% block extra_head %}{% endblock %}
+
   <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  <link rel="stylesheet" href="{% static 'css/password-toggle.css' %}">
+
+  <script src="{% static 'js/password-toggle.js' %}" defer></script>
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
   <main class="{% block main_class %}{% endblock %}">
     {% block content %}{% endblock %}
   </main>
+
   <footer class="site-footer">
-  <p>© 2026 Cadre Todo. All rights reserved.</p>
-</footer>
+    <p>© 2026 Cadre Todo. All rights reserved.</p>
+  </footer>
 </body>
 </html>
