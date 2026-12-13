@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% load static %}
 
@@ -78,6 +77,18 @@
           <h2>Your tasks</h2>
           <p>Track your progress and manage each item.</p>
         </div>
+      </div>
+
+      <div class="filter-bar" style="display:flex; gap:0.5rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+        <a href="?filter=all" {% if filter_value == "all" %}aria-current="page" style="font-weight:700;"{% endif %}>All</a>
+        <span>|</span>
+        <a href="?filter=open" {% if filter_value == "open" %}aria-current="page" style="font-weight:700;"{% endif %}>Open</a>
+        <span>|</span>
+        <a href="?filter=done" {% if filter_value == "done" %}aria-current="page" style="font-weight:700;"{% endif %}>Done</a>
+        <form method="post" action="{% url 'item_clear_completed' todo_list.pk %}" onsubmit="return confirm('Clear all completed tasks in this list?');" style="margin-left:auto;">
+          {% csrf_token %}
+          <button type="submit" class="delete-button">Clear completed</button>
+        </form>
       </div>
 
       <div class="item-list" id="item-list">

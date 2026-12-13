@@ -18,8 +18,14 @@ def list_list(request):
 @login_required
 def list_detail(request, list_id):
     todo_list = get_list(request, list_id)
-    items = todo_list.items.order_by("is_done", "created_at")
-    return render(request, "lists/list_detail.html", {"todo_list": todo_list, "items": items, "form": ItemForm()})
+    filter_value = request.GET.get("filter", "all")
+    items = todo_list.items.all()
+    if filter_value == "open":
+        items = items.filter(is_done=False)
+    elif filter_value == "done":
+        items = items.filter(is_done=True)
+    items = items.order_by("is_done", "created_at")
+    return render(request, "lists/list_detail.html", {"todo_list": todo_list, "items": items, "form": ItemForm(), "filter_value": filter_value})
 
 @login_required
 def list_create(request):
@@ -81,4 +87,11 @@ def item_toggle(request, list_id, item_id):
 def item_delete(request, list_id, item_id):
     item = get_item(request, list_id, item_id)
     item.delete()
+    return redirect("list_detail", list_id=list_id)
+
+@login_required
+@require_POST
+def item_clear_completed(request, list_id):
+    todo_list = get_list(request, list_id)
+    todo_list.items.filter(is_done=True).delete()
     return redirect("list_detail", list_id=list_id)
