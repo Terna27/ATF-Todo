@@ -3,7 +3,7 @@ services:
     name: cadre-todo
     runtime: python
     plan: starter
-    buildCommand: pip install -r requirements.txt
+    buildCommand: buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate --noinput && exec gunicorn --bind 0.0.0.0:$PORT --workers 1 cadre.wsgi:application
     healthCheckPath: /healthz/
     disk:
