@@ -6,7 +6,7 @@ Cadre Todo uses Python, Django 5.2 LTS, SQLite, and server-rendered Django templ
 
 ## Account identity and credentials
 
-The custom Django user model uses email as its unique sign-in identifier. Sign-up normalizes the address, enforces a minimum password length of 12 characters, and applies Django's password validators. Login gives the same error for unknown accounts and incorrect passwords.
+The custom Django user model uses email as its unique sign-in identifier. Sign-up normalizes the address, enforces a minimum password length of eight characters, and applies Django's password validators. Login gives the same error for unknown accounts and incorrect passwords.
 
 The Django database starts with a fresh schema. The earlier Node.js prototype used a separate database and its accounts are not imported.
 
