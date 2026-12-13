@@ -1,0 +1,88 @@
+/* Dark mode - overrides light variables when data-theme="dark" */
+
+[data-theme="dark"] {
+  --background: #0f1a13;
+  --surface: #16281d;
+  --ink: #e8f0e9;
+  --muted: #a8b8ab;
+  --border: #2a4031;
+  --green-100: #1e3527;
+  --green-50: #16281d;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .dashboard-page {
+  background: #0f1a13 !important;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .dashboard-content,
+[data-theme="dark"] .task-overview,
+[data-theme="dark"] .task-form-section,
+[data-theme="dark"] .task-list-section,
+[data-theme="dark"] .list-management-section {
+  background: #16281d !important;
+  border-color: #2a4031 !important;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .item-card,
+[data-theme="dark"] .list-card,
+[data-theme="dark"] .task-stats .stat-card {
+  background: #1c3325 !important;
+  border-color: #2a4031 !important;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .item-text,
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3 {
+  color: #e8f0e9 !important;
+}
+
+[data-theme="dark"] .item-due-date {
+  color: #c8d8cc;
+}
+
+[data-theme="dark"] .item-due-date.overdue {
+  color: #ff8a8a;
+}
+
+[data-theme="dark"] .item-card.item-overdue {
+  background-color: #3a1a1a !important;
+  border-left-color: #ff6b6b;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] .add-task-form input {
+  background: #0f1a13 !important;
+  color: #e8f0e9 !important;
+  border-color: #2a4031 !important;
+}
+
+[data-theme="dark"] .site-footer {
+  background: #0f1a13 !important;
+  border-top-color: #2a4031 !important;
+}
+
+[data-theme="dark"] .site-footer p {
+  color: #a8b8ab;
+}
+
+#theme-toggle {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #dce6dd;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme="dark"] #theme-toggle {
+  background: #16281d;
+  color: #e8f0e9;
+  border-color: #2a4031;
+}
