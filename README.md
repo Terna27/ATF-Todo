@@ -1,6 +1,6 @@
 # Cadre Todo
 
-Cadre Todo uses Python, Django 5.2 LTS, SQLite, and server-rendered Django templates. It supports email sign-up, login, persistent sessions, and logout. The signed-in lists page is a placeholder for list and item management.
+Cadre Todo uses Python, Django 5.2 LTS, SQLite, and server-rendered Django templates. It supports email sign-up, login, persistent sessions, and logout. Signed-in users can create, rename, and delete their own lists and add, edit, complete, reopen, and delete tasks.
 
 ## Run locally
 
@@ -17,6 +17,8 @@ $env:DJANGO_DEBUG = "1"
 Open http://127.0.0.1:8000 and select **Create an account**. Django creates `data/django.sqlite3`. The earlier Node.js prototype used `data/cadre.sqlite`. Any accounts created in that prototype need to sign up again in Django.
 
 ## Hosting
+
+Live app https://cadre-todo.onrender.com/.
 
 The [Render Blueprint](render.yaml) provisions a Starter web service with a persistent SQLite disk. It generates `DJANGO_SECRET_KEY`, runs migrations on the disk at startup, and serves the app through Gunicorn. Django reads the public URL from `RENDER_EXTERNAL_URL` unless `APP_ORIGIN` is set. See the [integration handover](DOCS/integration-handover.md) for rollout and smoke checks.
 
