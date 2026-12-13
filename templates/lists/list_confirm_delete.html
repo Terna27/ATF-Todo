@@ -1,7 +1,36 @@
+
 {% extends "base.html" %}
+{% load static %}
+
 {% block title %}Delete list{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/todo.css' %}">
+{% endblock %}
+
 {% block content %}
-<h1>Delete "{{ todo_list.name }}"?</h1>
-<p>This will delete all items in it.</p>
-<form method="post">{% csrf_token %}<button type="submit">Yes, delete</button> <a href="{% url 'list_detail' todo_list.pk %}">Cancel</a></form>
+<div class="delete-page">
+  <section class="delete-card">
+    <div class="delete-icon" aria-hidden="true">!</div>
+
+    <h1>Delete "{{ todo_list.name }}"?</h1>
+
+    <p>
+      This will permanently delete this list and all items in it.
+      This action cannot be undone.
+    </p>
+
+    <form method="post" class="delete-actions">
+      {% csrf_token %}
+      <button type="submit" class="delete-confirm-btn">
+        Yes, delete
+      </button>
+
+      <a href="{% url 'list_detail' todo_list.pk %}"
+         class="delete-cancel-btn">
+        Cancel
+      </a>
+    </form>
+  </section>
+</div>
 {% endblock %}

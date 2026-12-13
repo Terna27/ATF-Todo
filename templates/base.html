@@ -8,6 +8,7 @@
   <title>{% block title %}{% endblock %} | Cadre Todo</title>
 
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/todo.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
 
@@ -15,5 +16,8 @@
   <main class="{% block main_class %}{% endblock %}">
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-footer">
+  <p>© 2026 Cadre Todo. All rights reserved.</p>
+</footer>
 </body>
 </html>
