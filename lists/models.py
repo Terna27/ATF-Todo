@@ -17,7 +17,11 @@ class Item(models.Model):
     todo_list = models.ForeignKey(TodoList, on_delete=models.CASCADE, related_name="items")
     text = models.CharField(max_length=500)
     is_done = models.BooleanField(default=False)
+    order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order", "created_at"]
 
     def __str__(self):
         return self.text
