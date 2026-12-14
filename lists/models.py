@@ -25,3 +25,10 @@ class Item(models.Model):
 
     def __str__(self):
         return self.text
+
+    @property
+    def is_overdue(self):
+        if not self.due_date or self.is_done:
+            return False
+        from django.utils import timezone
+        return self.due_date < timezone.localdate()

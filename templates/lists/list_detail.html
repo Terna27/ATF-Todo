@@ -108,6 +108,12 @@
               </form>
 
               <span class="item-text">{{ item.text }}</span>
+              {% if item.due_date %}
+                <span class="item-due-date {% if item.is_overdue %}overdue{% endif %}">
+                  Due {{ item.due_date }}
+                  {% if item.is_overdue %}• Overdue{% endif %}
+                </span>
+              {% endif %}
             </div>
 
             <div class="item-actions">
@@ -151,6 +157,13 @@
 
         {{ form.text }}
         {{ form.text.errors }}
+
+        <label for="{{ form.due_date.id_for_label }}">
+          Due date (optional)
+        </label>
+
+        {{ form.due_date }}
+        {{ form.due_date.errors }}
 
         <button type="submit" class="primary-button">
           + Add task
