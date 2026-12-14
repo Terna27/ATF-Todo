@@ -15,7 +15,7 @@
   --green-50:  #f3f7f3;
 
   --ink: #202c24;
-  --muted: #718076;
+  --muted: #52665a;
 
   --background: #f4f7f4;
   --surface: #ffffff;
@@ -231,9 +231,9 @@ html {
 
 .sidebar-footer button:hover,
 .logout-btn:hover {
-  color: #ff0000 !important;
-  background: #ffffff !important;
-  border-color: #ff0000 !important;
+  color: #851f16;
+  background: #fff5f5;
+  border-color: #851f16;
   box-shadow: 0 0 12px rgba(255, 0, 0, 0.25);
   transform: translateY(-1px);
 }
@@ -870,7 +870,7 @@ html {
 }
 
 .add-task-form input::placeholder {
-  color: #a0aaa2;
+  color: #596b60;
 }
 
 .add-task-form input:focus {
@@ -982,7 +982,7 @@ html {
 }
 
 .item-completed .item-text {
-  color: #929c94;
+  color: #596b60;
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }
@@ -1719,7 +1719,7 @@ summary:focus-visible {
       rgba(125, 220, 157, .38), transparent 32%),
     radial-gradient(circle at 65% 100%,
       rgba(79, 163, 118, .25), transparent 45%),
-    linear-gradient(125deg, #0f2a1d, #20563b 55%, #3a8a5f);
+    linear-gradient(125deg, #0f2a1d, #20563b 55%, #276443);
   border: 1px solid rgba(255, 255, 255, .12);
   box-shadow:
     0 5px 0 rgba(22, 61, 43, .12),
@@ -1829,7 +1829,7 @@ summary:focus-visible {
 
 .primary-button,
 .primary-link {
-  background: linear-gradient(135deg, #167341, #079b50);
+  background: linear-gradient(135deg, #14683b, #087241);
   box-shadow:
     0 4px 0 #07552e,
     0 8px 16px rgba(0, 140, 68, .2),
@@ -2134,7 +2134,7 @@ summary:focus-visible {
 
 .site-footer p {
   margin: 0;
-  color: #64796b;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.3px;
@@ -2164,6 +2164,6 @@ summary:focus-visible {
 
 .item-card.item-overdue {
   border-left: 4px solid #b91c1c;
-  background-color: #fef2f2;
+  background: #fef2f2;
 }
 

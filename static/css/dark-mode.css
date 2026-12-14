@@ -1,88 +1,181 @@
-/* Dark mode - overrides light variables when data-theme="dark" */
-
-[data-theme="dark"] {
-  --background: #0f1a13;
-  --surface: #16281d;
-  --ink: #e8f0e9;
-  --muted: #a8b8ab;
-  --border: #2a4031;
-  --green-100: #1e3527;
-  --green-50: #16281d;
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101914;
+  --surface: #192820;
+  --ink: #eef6ef;
+  --muted: #b8cabe;
+  --border: #40584a;
+  --green-100: #2a4335;
+  --green-50: #23392d;
+  --danger: #ffaeaa;
+  --theme-raised: #24382d;
+  --theme-field: #111e17;
+  --theme-field-border: #638371;
+  --theme-accent: #a4e8bd;
+  --theme-accent-hover: #d2f8df;
+  --theme-primary: #246941;
+  --theme-primary-hover: #2b7449;
+  --theme-danger-surface: #402628;
+  --theme-shadow: 0 4px 16px rgba(0, 0, 0, .24);
 }
 
-[data-theme="dark"] body,
-[data-theme="dark"] .dashboard-page {
-  background: #0f1a13 !important;
+[data-theme="dark"] body {
+  background: var(--background);
   color: var(--ink);
 }
 
-[data-theme="dark"] .dashboard-content,
+[data-theme="dark"] body:not(.dashboard-page) > main,
 [data-theme="dark"] .task-overview,
 [data-theme="dark"] .task-form-section,
 [data-theme="dark"] .task-list-section,
-[data-theme="dark"] .list-management-section {
-  background: #16281d !important;
-  border-color: #2a4031 !important;
+[data-theme="dark"] .list-management-section,
+[data-theme="dark"] .delete-card {
+  background: var(--surface);
+  border-color: var(--border);
   color: var(--ink);
+  box-shadow: var(--theme-shadow);
+}
+
+[data-theme="dark"] .dashboard .dashboard-content,
+[data-theme="dark"] .site-footer {
+  background: var(--background);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .welcome-section {
+  background: linear-gradient(125deg, #203729, #2a503a);
+  border-color: var(--border);
+  box-shadow: var(--theme-shadow);
 }
 
 [data-theme="dark"] .item-card,
 [data-theme="dark"] .list-card,
+[data-theme="dark"] .list-dropdown,
 [data-theme="dark"] .task-stats .stat-card {
-  background: #1c3325 !important;
-  border-color: #2a4031 !important;
+  background: var(--theme-raised);
+  border-color: var(--border);
+  color: var(--ink);
+  box-shadow: var(--theme-shadow);
+}
+
+[data-theme="dark"] .list-dropdown:hover {
+  background: var(--green-100);
+}
+
+[data-theme="dark"] .empty-state {
+  border-color: var(--theme-field-border);
+}
+
+[data-theme="dark"] :is(h1, h2, h3, .add-task-form label) {
   color: var(--ink);
 }
 
-[data-theme="dark"] .item-text,
-[data-theme="dark"] h1,
-[data-theme="dark"] h2,
-[data-theme="dark"] h3 {
-  color: #e8f0e9 !important;
+[data-theme="dark"] :is(.item-due-date, .helptext, .item-completed .item-text,
+  .delete-card p, .list-management-section p, .site-footer p, .topbar p) {
+  color: var(--muted);
 }
 
-[data-theme="dark"] .item-due-date {
-  color: #c8d8cc;
+[data-theme="dark"] a,
+[data-theme="dark"] .all-lists-dropdown summary,
+[data-theme="dark"] .list-dropdown > span[aria-hidden="true"] {
+  color: var(--theme-accent);
 }
 
-[data-theme="dark"] .item-due-date.overdue {
-  color: #ff8a8a;
+[data-theme="dark"] a:hover,
+[data-theme="dark"] .all-lists-dropdown summary:hover {
+  color: var(--theme-accent-hover);
+}
+
+[data-theme="dark"] .list-dropdown > span[aria-hidden="true"] {
+  background: var(--green-100);
+}
+
+[data-theme="dark"] :is(.errorlist, .add-task-form .errorlist, .item-due-date.overdue,
+  .item-actions .delete-button, .filter-bar .delete-button, .item-actions .delete-button:hover) {
+  color: var(--danger);
 }
 
 [data-theme="dark"] .item-card.item-overdue {
-  background-color: #3a1a1a !important;
-  border-left-color: #ff6b6b !important;
+  background: var(--theme-danger-surface);
+  border-left-color: var(--danger);
 }
 
-[data-theme="dark"] input,
-[data-theme="dark"] .add-task-form input {
-  background: #0f1a13 !important;
-  color: #e8f0e9 !important;
-  border-color: #2a4031 !important;
+[data-theme="dark"] :is(input, select, textarea, .add-task-form input:focus) {
+  background: var(--theme-field);
+  color: var(--ink);
+  border-color: var(--theme-field-border);
 }
 
-[data-theme="dark"] .site-footer {
-  background: #0f1a13 !important;
-  border-top-color: #2a4031 !important;
+[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: var(--muted);
 }
 
-[data-theme="dark"] .site-footer p {
-  color: #a8b8ab;
+[data-theme="dark"] :is(body:not(.dashboard-page) main form button[type="submit"]:not(.delete-confirm-btn), .primary-link, .primary-button) {
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+[data-theme="dark"] :is(body:not(.dashboard-page) main form button[type="submit"]:not(.delete-confirm-btn), .primary-link, .primary-button):hover {
+  background: var(--theme-primary-hover);
+  color: #fff;
+}
+
+[data-theme="dark"] :is(.status-button, .item-completed .status-button,
+  .delete-cancel-btn, .list-management .secondary-link) {
+  background: var(--green-50);
+  color: var(--theme-accent);
+  border-color: var(--theme-field-border);
+}
+
+[data-theme="dark"] :is(.status-button, .delete-cancel-btn, .list-management .secondary-link):hover {
+  background: var(--green-100);
+  color: var(--theme-accent-hover);
+}
+
+[data-theme="dark"] :is(.delete-icon, .list-management .danger-link) {
+  background: var(--theme-danger-surface);
+  color: var(--danger);
+}
+
+[data-theme="dark"] .list-management .danger-link:hover {
+  background: #64363a;
+  color: #fff;
+}
+
+[data-theme="dark"] .password-wrapper .password-toggle {
+  background: transparent;
+  color: var(--theme-accent);
+}
+
+[data-theme="dark"] .password-wrapper .password-toggle:hover {
+  background: var(--green-100);
+}
+
+[data-theme="dark"] :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .password-wrapper .password-toggle:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: -2px;
 }
 
 #theme-toggle {
-  padding: 0.5rem 0.9rem;
+  padding: .5rem .9rem;
   border: 1px solid #dce6dd;
   border-radius: 999px;
   background: #fff;
+  color: #155638;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: .85rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 [data-theme="dark"] #theme-toggle {
-  background: #16281d;
-  color: #e8f0e9;
-  border-color: #2a4031;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--theme-field-border);
 }
