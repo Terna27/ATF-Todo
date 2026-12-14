@@ -31,3 +31,11 @@ Use `settings.AUTH_USER_MODEL` for the list owner foreign key and `request.user`
 5. After list and item integration, repeat the ownership checks against the public URL. Create a judge account with at least one list containing both open and completed items, then share those credentials privately with the judges. Add the verified public URL to the README.
 
 [Render Blueprints](https://render.com/docs/infrastructure-as-code) · [Render persistent disks](https://render.com/docs/disks)
+
+## Overdue tasks and list sharing
+
+Unfinished tasks whose due date is before the app's current date get an Overdue label and a highlighted card in both themes. Completed tasks and tasks due today keep their regular styling.
+
+Lists start private. The owner can open **Share list** from **List settings**, enter an existing account email, and remove access from the same page. Recipients see granted lists in **Shared with you** on the dashboard and can view and filter the tasks. Ownership is required for task changes, list changes, and access management. Sharing takes effect in the recipient's account without sending email or creating a public link.
+
+Deployment applies the list sharing migration during startup. Existing lists remain private until their owner shares them.

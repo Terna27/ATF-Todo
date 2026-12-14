@@ -51,7 +51,7 @@
 
 [data-theme="dark"] .item-card.item-overdue {
   background-color: #3a1a1a !important;
-  border-left-color: #ff6b6b;
+  border-left-color: #ff6b6b !important;
 }
 
 [data-theme="dark"] input,

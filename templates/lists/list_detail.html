@@ -46,7 +46,7 @@
 
     <section class="welcome-section">
       <h2>Manage your tasks</h2>
-      <p>Keep moving forward, one task at a time. Drag tasks to reorder them.</p>
+      <p>{% if is_owner %}Keep moving forward, one task at a time.{% else %}Shared with you for viewing.{% endif %}</p>
     </section>
 
     <!-- Task statistics -->
@@ -54,17 +54,17 @@
 
       <div class="stat-card">
         <span>Total tasks</span>
-        <h2 id="total-task-count">{{ items|length }}</h2>
+        <h2 id="total-task-count">{{ total_count }}</h2>
       </div>
 
       <div class="stat-card">
         <span>Pending</span>
-        <h2 id="pending-task-count">{{ todo_list.open_count }}</h2>
+        <h2 id="pending-task-count">{{ open_count }}</h2>
       </div>
 
       <div class="stat-card">
         <span>Completed</span>
-        <h2 id="completed-task-count">0</h2>
+        <h2 id="completed-task-count">{{ completed_count }}</h2>
       </div>
 
     </section>
@@ -75,29 +75,32 @@
       <div class="section-heading">
         <div>
           <h2>Your tasks</h2>
-          <p>Track your progress and manage each item. Drag to reorder.</p>
+          <p>{% if is_owner %}Track your progress and manage each item. {% if filter_value == "all" %}Drag to reorder.{% endif %}{% else %}View the tasks in this list.{% endif %}</p>
         </div>
       </div>
 
       <div class="filter-bar" style="display:flex; gap:0.5rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
-        <a href="?filter=all" {% if filter_value == "all" %}aria-current="page" style="font-weight:700;"{% endif %}>All</a>
+        <a href="{% url 'list_detail' todo_list.pk %}?filter=all" {% if filter_value == "all" %}aria-current="page" style="font-weight:700;"{% endif %}>All</a>
         <span>|</span>
-        <a href="?filter=open" {% if filter_value == "open" %}aria-current="page" style="font-weight:700;"{% endif %}>Open</a>
+        <a href="{% url 'list_detail' todo_list.pk %}?filter=open" {% if filter_value == "open" %}aria-current="page" style="font-weight:700;"{% endif %}>Open</a>
         <span>|</span>
-        <a href="?filter=done" {% if filter_value == "done" %}aria-current="page" style="font-weight:700;"{% endif %}>Done</a>
+        <a href="{% url 'list_detail' todo_list.pk %}?filter=done" {% if filter_value == "done" %}aria-current="page" style="font-weight:700;"{% endif %}>Done</a>
+        {% if is_owner %}
         <form method="post" action="{% url 'item_clear_completed' todo_list.pk %}" onsubmit="return confirm('Clear all completed tasks in this list?');" style="margin-left:auto;">
           {% csrf_token %}
           <button type="submit" class="delete-button">Clear completed</button>
         </form>
+        {% endif %}
       </div>
 
       <div class="item-list" id="item-list">
 
         {% for item in items %}
-          <article class="item-card {% if item.is_done %}item-completed{% endif %}" draggable="true" data-item-id="{{ item.pk }}">
+          <article class="item-card {% if item.is_done %}item-completed{% elif item.is_overdue %}item-overdue{% endif %}" {% if is_owner and filter_value == "all" %}draggable="true"{% endif %} data-item-id="{{ item.pk }}">
 
             <div class="item-content">
-              <span class="drag-handle" title="Drag to reorder" style="cursor:grab;">⠿</span>
+              {% if is_owner and filter_value == "all" %}<span class="drag-handle" title="Drag to reorder" style="cursor:grab;">⠿</span>{% endif %}
+              {% if is_owner %}
               <form method="post"
                     action="{% url 'item_toggle' todo_list.pk item.pk %}">
                 {% csrf_token %}
@@ -106,6 +109,9 @@
                   {% if item.is_done %}Undo{% else %}Done{% endif %}
                 </button>
               </form>
+              {% elif item.is_done %}
+                <span>Completed</span>
+              {% endif %}
 
               <span class="item-text">{{ item.text }}</span>
               {% if item.due_date %}
@@ -116,6 +122,7 @@
               {% endif %}
             </div>
 
+            {% if is_owner %}
             <div class="item-actions">
               <a href="{% url 'item_edit' todo_list.pk item.pk %}"
                  class="edit-link">
@@ -129,19 +136,27 @@
                 <button type="submit" class="delete-button">Delete</button>
               </form>
             </div>
+            {% endif %}
 
           </article>
 
         {% empty %}
           <div class="empty-state">
-            <h3>No tasks yet</h3>
-            <p>Add your first task below to get started.</p>
+            {% if filter_value == "open" %}
+              <h3>No open tasks</h3>
+            {% elif filter_value == "done" %}
+              <h3>No completed tasks</h3>
+            {% else %}
+              <h3>No tasks yet</h3>
+              {% if is_owner %}<p>Add your first task below to get started.</p>{% endif %}
+            {% endif %}
           </div>
         {% endfor %}
 
       </div>
     </section>
 
+    {% if is_owner %}
     <!-- Add a new task: positioned after existing tasks -->
     <section class="task-form-section">
       <h2>Add a new task</h2>
@@ -179,6 +194,7 @@
       </div>
 
       <div class="list-management">
+        <a href="{% url 'list_share' todo_list.pk %}" class="secondary-link">Share list</a>
         <a href="{% url 'list_rename' todo_list.pk %}"
            class="secondary-link">
           Rename list
@@ -190,10 +206,12 @@
         </a>
       </div>
     </section>
+    {% endif %}
 
   </section>
 </div>
 
+{% if is_owner and filter_value == "all" %}
 <script>
 function getCookie(name) {
   let cookieValue = null;
@@ -210,19 +228,6 @@ function getCookie(name) {
   return cookieValue;
 }
 document.addEventListener("DOMContentLoaded", function () {
-  const tasks = document.querySelectorAll(".item-card");
-  const completedTasks = document.querySelectorAll(
-    ".item-card.item-completed"
-  );
-
-  const total = tasks.length;
-  const completed = completedTasks.length;
-  const pending = total - completed;
-
-  document.getElementById("total-task-count").textContent = total;
-  document.getElementById("pending-task-count").textContent = pending;
-  document.getElementById("completed-task-count").textContent = completed;
-
   const listEl = document.getElementById("item-list");
   let dragged = null;
   listEl.addEventListener("dragstart", function (e) {
@@ -259,4 +264,5 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+{% endif %}
 {% endblock %}

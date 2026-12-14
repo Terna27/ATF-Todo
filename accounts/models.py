@@ -30,6 +30,10 @@ class User(AbstractUser):
     REQUIRED_FIELDS = []
     objects = UserManager()
 
+    @property
+    def display_name(self):
+        return self.get_full_name() or self.email.split("@", 1)[0]
+
     def clean(self):
         super().clean()
         self.email = self.email.strip().lower()

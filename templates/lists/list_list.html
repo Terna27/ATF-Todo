@@ -44,7 +44,7 @@
 
     <!-- Welcome section -->
     <section class="welcome-section">
-      <h1>Welcome back</h1>
+      <h1>Welcome, {{ request.user.display_name }}</h1>
       <p>Keep track of what needs to get done.</p>
     </section>
 
@@ -132,6 +132,22 @@
 
       </div>
     </section>
+
+    {% if shared_lists %}
+    <section class="task-list-section my-lists-section" aria-labelledby="shared-lists-heading">
+      <div class="section-heading">
+        <h2 id="shared-lists-heading">Shared with you</h2>
+      </div>
+      <div class="list-dropdowns">
+        {% for todo_list in shared_lists %}
+          <a href="{% url 'list_detail' todo_list.pk %}" class="list-dropdown">
+            <span class="list-dropdown-name">{{ todo_list.name }}</span>
+            <span>From {{ todo_list.owner.display_name }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
 
     <!-- Hidden task counts for dashboard statistics -->
     <div hidden>

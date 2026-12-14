@@ -52,3 +52,24 @@ class AccountPersistenceTests(TestCase):
     def test_logout_preserves_account_and_list(self):
         self.assertRedirects(self.client.post(reverse("logout")), reverse("login"))
         self.assert_account_persists()
+
+
+class WelcomeTests(TestCase):
+    def test_login_intro_precedes_login_heading(self):
+        response = self.client.get(reverse("login"))
+        self.assertContains(response, "<h1>Welcome to Cadre Todo</h1>")
+        self.assertLess(response.content.index(b"Welcome to Cadre Todo"), response.content.index(b"<h2>Log in"))
+
+    def test_dashboard_greets_new_user_by_name(self):
+        signup = self.client.post(reverse("signup"), {
+            "first_name": "Amina",
+            "email": "welcome@example.com",
+            "password1": "c3dar!Sky12",
+            "password2": "c3dar!Sky12",
+        }, follow=True)
+        self.assertContains(signup, "Welcome, Amina")
+
+    def test_dashboard_has_fallback_for_existing_account_without_name(self):
+        user = get_user_model().objects.create_user("existing@example.com")
+        self.client.force_login(user)
+        self.assertContains(self.client.get(reverse("lists")), "Welcome, existing")
