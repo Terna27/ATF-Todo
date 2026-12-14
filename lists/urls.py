@@ -12,4 +12,5 @@ urlpatterns = [
     path("<int:list_id>/items/<int:item_id>/toggle/", views.item_toggle, name="item_toggle"),
     path("<int:list_id>/items/<int:item_id>/delete/", views.item_delete, name="item_delete"),
     path("<int:list_id>/items/reorder/", views.item_reorder, name="item_reorder"),
+    path("<int:list_id>/items/clear-completed/", views.item_clear_completed, name="item_clear_completed"),
 ]

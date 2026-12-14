@@ -99,3 +99,11 @@ def item_reorder(request, list_id):
         todo_list.items.filter(pk=item_id).update(order=position)
     from django.http import JsonResponse
     return JsonResponse({"ok": True})
+
+
+@login_required
+@require_POST
+def item_clear_completed(request, list_id):
+    todo_list = get_list(request, list_id)
+    todo_list.items.filter(is_done=True).delete()
+    return redirect("list_detail", list_id=list_id)
