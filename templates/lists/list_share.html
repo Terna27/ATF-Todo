@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Share list{% endblock %}
+{% block content %}
+<h1>Share {{ todo_list.name }}</h1>
+<p>People you add can view this list and its tasks.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Share list</button>
+</form>
+<h2>People with access</h2>
+<ul>
+  {% for recipient in recipients %}
+    <li>
+      <form method="post" action="{% url 'list_unshare' todo_list.pk recipient.pk %}">
+        {% csrf_token %}
+        <span>{{ recipient.email }}</span>
+        <button type="submit" aria-label="Remove access for {{ recipient.email }}">Remove access</button>
+      </form>
+    </li>
+  {% empty %}
+    <li>No one else has access yet.</li>
+  {% endfor %}
+</ul>
+<p><a href="{% url 'list_detail' todo_list.pk %}">Back to list</a></p>
+{% endblock %}

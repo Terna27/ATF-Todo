@@ -3,6 +3,9 @@ from django.db import models
 
 class TodoList(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="todo_lists")
+    shared_with = models.ManyToManyField(
+        settings.AUTH_USER_MODEL, related_name="shared_todo_lists", blank=True,
+    )
     name = models.CharField(max_length=200)
     created_at = models.DateTimeField(auto_now_add=True)
 

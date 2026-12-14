@@ -76,3 +76,79 @@ class ListDetailTests(TestCase):
         item.refresh_from_db()
         self.assertEqual(item.text, "Edited")
         self.assertEqual(item.due_date, yesterday)
+
+    def test_only_unfinished_past_due_tasks_are_highlighted(self):
+        todo_list = TodoList.objects.create(owner=self.owner, name="Deadlines")
+        today = timezone.localdate()
+        Item.objects.create(todo_list=todo_list, text="Late", due_date=today - timedelta(days=1))
+        Item.objects.create(todo_list=todo_list, text="Due today", due_date=today)
+        Item.objects.create(todo_list=todo_list, text="Finished", due_date=today - timedelta(days=1), is_done=True)
+        response = self.client.get(reverse("list_detail", args=[todo_list.pk]))
+        self.assertContains(response, 'class="item-card item-overdue"', count=1)
+        self.assertContains(response, "Overdue", count=1)
+
+
+class ListSharingTests(TestCase):
+    def setUp(self):
+        user_model = get_user_model()
+        self.owner = user_model.objects.create_user("owner@example.com")
+        self.recipient = user_model.objects.create_user("recipient@example.com")
+        self.todo_list = TodoList.objects.create(owner=self.owner, name="Shared project")
+        self.item = Item.objects.create(todo_list=self.todo_list, text="Private task")
+        self.detail = reverse("list_detail", args=[self.todo_list.pk])
+        self.share = reverse("list_share", args=[self.todo_list.pk])
+
+    def test_owner_shares_and_revokes_access(self):
+        self.client.force_login(self.recipient)
+        self.assertEqual(self.client.get(self.detail).status_code, 404)
+        self.client.force_login(self.owner)
+        for _ in range(2):
+            self.assertRedirects(self.client.post(self.share, {"email": self.recipient.email.upper()}), self.share)
+        self.assertEqual(self.todo_list.shared_with.count(), 1)
+        self.assertContains(self.client.get(self.share), self.recipient.email)
+
+        self.client.force_login(self.recipient)
+        self.assertContains(self.client.get(reverse("lists")), "Shared with you")
+        self.assertContains(self.client.get(self.detail), self.item.text)
+
+        self.client.force_login(self.owner)
+        revoke = reverse("list_unshare", args=[self.todo_list.pk, self.recipient.pk])
+        self.assertEqual(self.client.get(revoke).status_code, 405)
+        self.assertRedirects(self.client.post(revoke), self.share)
+        self.client.force_login(self.recipient)
+        self.assertEqual(self.client.get(self.detail).status_code, 404)
+        self.assertNotContains(self.client.get(reverse("lists")), self.todo_list.name)
+
+    def test_shared_recipient_has_read_only_access(self):
+        self.todo_list.shared_with.add(self.recipient)
+        self.client.force_login(self.recipient)
+        page = self.client.get(self.detail)
+        self.assertContains(page, "Shared with you for viewing.")
+        self.assertNotContains(page, "Add a new task")
+        self.assertNotContains(page, "Share list")
+
+        list_args = [self.todo_list.pk]
+        item_args = [self.todo_list.pk, self.item.pk]
+        for name, args in (
+            ("list_share", list_args),
+            ("list_unshare", [self.todo_list.pk, self.recipient.pk]),
+            ("list_rename", list_args),
+            ("list_delete", list_args),
+            ("item_add", list_args),
+            ("item_edit", item_args),
+            ("item_toggle", item_args),
+            ("item_delete", item_args),
+            ("item_reorder", list_args),
+            ("item_clear_completed", list_args),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(self.client.post(reverse(name, args=args)).status_code, 404)
+
+        self.client.logout()
+        self.assertEqual(self.client.get(self.detail).status_code, 302)
+
+    def test_sharing_requires_another_existing_account(self):
+        self.client.force_login(self.owner)
+        self.assertContains(self.client.post(self.share, {"email": self.owner.email}), "You already own this list.")
+        self.assertContains(self.client.post(self.share, {"email": "missing@example.com"}), "existing Cadre Todo account")
+        self.assertFalse(self.todo_list.shared_with.exists())

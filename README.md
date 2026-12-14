@@ -9,7 +9,9 @@ Cadre Todo is a web app for organizing personal to-do lists. Create an account, 
 - Sign up with email, log in, and log out. Sessions persist across refreshes and expire after seven days.
 - Create, rename, and delete lists. List deletion requires confirmation.
 - Add, edit, complete, reopen, and delete tasks. Completed tasks are visually distinct, and every list shows its open-task count.
-- Your lists and tasks are saved on the server and available when you sign in from another browser or device. Each account can access only its own data.
+- Unfinished tasks with a due date before today are highlighted and labeled **Overdue**.
+- Share a list with another Cadre Todo account from **List settings** by selecting **Share list**. Enter their account email. The list appears under **Shared with you** on their dashboard with view-only access. The owner can remove access from the sharing page.
+- Lists and tasks are saved on the server and available from another browser or device. Lists are private by default.
 
 ## Stack and hosting
 
