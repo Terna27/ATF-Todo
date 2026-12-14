@@ -1,10 +1,23 @@
 # Cadre Todo
 
-Cadre Todo uses Python, Django 5.2 LTS, SQLite, and server-rendered Django templates. It supports email sign-up, login, persistent sessions, and logout. Signed-in users can create, rename, and delete their own lists and add, edit, complete, reopen, and delete tasks.
+Cadre Todo is a web app for organizing personal to-do lists. Create an account, make a list, and track open and completed tasks from a phone or desktop browser.
+
+[Open Cadre Todo](https://cadre-todo.onrender.com/)
+
+## Features
+
+- Sign up with email, log in, and log out. Sessions persist across refreshes and expire after seven days.
+- Create, rename, and delete lists. List deletion requires confirmation.
+- Add, edit, complete, reopen, and delete tasks. Completed tasks are visually distinct, and every list shows its open-task count.
+- Your lists and tasks are saved on the server and available when you sign in from another browser or device. Each account can access only its own data.
+
+## Stack and hosting
+
+The app uses Python, Django 5.2 LTS, SQLite, and server-rendered Django templates. It runs on Render over HTTPS with Gunicorn, WhiteNoise for static files, and a persistent disk for SQLite. Django hashes passwords and uses secure session cookies in production.
 
 ## Run locally
 
-Install Python 3.10 or newer. In PowerShell, run these commands from the repository root.
+Install Python 3.10 or newer and run these commands from the repository root in PowerShell.
 
 ```powershell
 python -m venv .venv
@@ -14,12 +27,12 @@ $env:DJANGO_DEBUG = "1"
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Open http://127.0.0.1:8000 and select **Create an account**. Django creates `data/django.sqlite3`. The earlier Node.js prototype used `data/cadre.sqlite`. Any accounts created in that prototype need to sign up again in Django.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and select **Create an account**. Signup requires a password of at least eight characters. The local database is created at `data/django.sqlite3`.
 
-## Hosting
+## Deployment
 
-Live app https://cadre-todo.onrender.com/.
+The [Render Blueprint](render.yaml) installs dependencies, collects static files, and runs migrations before starting Gunicorn. The app exposes `/healthz/` for health checks. The SQLite deployment uses one service instance and stores its database on the attached disk.
 
-The [Render Blueprint](render.yaml) provisions a Starter web service with a persistent SQLite disk. It generates `DJANGO_SECRET_KEY`, runs migrations on the disk at startup, and serves the app through Gunicorn. Django reads the public URL from `RENDER_EXTERNAL_URL` unless `APP_ORIGIN` is set. See the [integration handover](DOCS/integration-handover.md) for rollout and smoke checks.
+For another host, set `DJANGO_SECRET_KEY`, `APP_ORIGIN` to the public HTTPS origin, and `DATA_DIR` to a writable persistent directory. Leave `DJANGO_DEBUG` unset in production. Set `TRUST_PROXY_HTTPS=1` only if your TLS proxy strips incoming `X-Forwarded-Proto` headers and sets its own value.
 
-For other hosts, set `DJANGO_SECRET_KEY`, `APP_ORIGIN` to the public HTTPS origin with no trailing slash, and `DATA_DIR` to a persistent, writable directory. Leave `DJANGO_DEBUG` unset. Set `TRUST_PROXY_HTTPS=1` only when the TLS proxy strips incoming `X-Forwarded-Proto` headers and sets its own value.
+See the [integration handover](DOCS/integration-handover.md) for production smoke checks and ownership rules.
