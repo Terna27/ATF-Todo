@@ -3,21 +3,24 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import dj_database_url
-
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Static files configuration
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-
+# Security configuration
 DEBUG = os.environ.get("DJANGO_DEBUG") == "1"
 
 secret_key = os.environ.get("DJANGO_SECRET_KEY")
 
 if not DEBUG and not secret_key:
-    raise ImproperlyConfigured("Set DJANGO_SECRET_KEY for production.")
+    raise ImproperlyConfigured(
+        "Set DJANGO_SECRET_KEY for production."
+    )
 
 SECRET_KEY = secret_key or "django-insecure-local-development-only"
 
@@ -42,6 +45,8 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"] if DEBUG else []
 
 if public_url.hostname:
     ALLOWED_HOSTS.append(public_url.hostname)
+
+# Installed applications
 INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -51,7 +56,7 @@ INSTALLED_APPS = [
     "lists",
 ]
 
-
+# Middleware
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -66,6 +71,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = "cadre.urls"
 WSGI_APPLICATION = "cadre.wsgi.application"
 
+# Template configuration
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
     "DIRS": [BASE_DIR / "templates"],
@@ -76,17 +82,26 @@ TEMPLATES = [{
         ]
     },
 }]
+
+# Database configuration
+# Use PostgreSQL when DATABASE_URL is provided.
+# Otherwise, use SQLite for local development.
+
 database_url = os.environ.get("DATABASE_URL")
 
 if database_url:
-    DATABASES = {
-        "default": dj_database_url.parse(
-            database_url,
-            conn_max_age=60,
-            conn_health_checks=True,
-            ssl_require=True,
+    database = dj_database_url.parse(
+        database_url,
+        conn_max_age=60,
+        conn_health_checks=True,
+        ssl_require=True,
+    )
+
+    if database["ENGINE"] != "django.db.backends.postgresql":
+        raise ImproperlyConfigured(
+            "DATABASE_URL must point to a PostgreSQL database."
         )
-    }
+
 else:
     data_dir = Path(
         os.environ.get("DATA_DIR", BASE_DIR / "data")
@@ -94,14 +109,16 @@ else:
 
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": data_dir / "django.sqlite3",
-        }
+    database = {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": data_dir / "django.sqlite3",
     }
 
+DATABASES = {"default": database}
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Authentication
 AUTH_USER_MODEL = "accounts.User"
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -124,6 +141,7 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "lists"
 LOGOUT_REDIRECT_URL = "login"
 
+# Session and production security
 SESSION_COOKIE_AGE = 7 * 24 * 60 * 60
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG

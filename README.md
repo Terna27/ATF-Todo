@@ -36,3 +36,9 @@ The [Render Blueprint](render.yaml) installs dependencies, collects static files
 For another host, set `DJANGO_SECRET_KEY`, `APP_ORIGIN` to the public HTTPS origin, and `DATA_DIR` to a writable persistent directory. Leave `DJANGO_DEBUG` unset in production. Set `TRUST_PROXY_HTTPS=1` only if your TLS proxy strips incoming `X-Forwarded-Proto` headers and sets its own value.
 
 See the [integration handover](DOCS/integration-handover.md) for production smoke checks and ownership rules.
+
+## Database persistence and PostgreSQL
+
+Local development uses SQLite by default. Set `DATABASE_URL` to a PostgreSQL connection URL to store accounts, sessions, lists, and items together in PostgreSQL. On Render, use the managed database's internal URL and store it in the service environment. The startup script applies migrations and requires a mounted disk when using SQLite.
+
+If the live app has accounts or tasks, follow the [storage cutover steps](DOCS/storage-cutover.md) before switching databases.
