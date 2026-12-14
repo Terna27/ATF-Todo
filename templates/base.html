@@ -14,11 +14,25 @@
 
   <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
   <link rel="stylesheet" href="{% static 'css/password-toggle.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}">
 
   <script src="{% static 'js/password-toggle.js' %}" defer></script>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("cadre-theme");
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
+  <div style="display:flex; justify-content:flex-end; padding:0.75rem 1rem 0;">
+    <button type="button" id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark mode</button>
+  </div>
   <main class="{% block main_class %}{% endblock %}">
     {% block content %}{% endblock %}
   </main>
@@ -26,5 +40,27 @@
   <footer class="site-footer">
     <p>© 2026 Cadre Todo. All rights reserved.</p>
   </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      function updateLabel() {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        btn.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+      }
+      updateLabel();
+      btn.addEventListener("click", function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          try { localStorage.setItem("cadre-theme", "light"); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          try { localStorage.setItem("cadre-theme", "dark"); } catch (e) {}
+        }
+        updateLabel();
+      });
+    })();
+  </script>
 </body>
 </html>
