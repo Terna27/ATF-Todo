@@ -46,7 +46,7 @@
 
     <section class="welcome-section">
       <h2>Manage your tasks</h2>
-      <p>Keep moving forward, one task at a time.</p>
+      <p>Keep moving forward, one task at a time. Drag tasks to reorder them.</p>
     </section>
 
     <!-- Task statistics -->
@@ -75,7 +75,7 @@
       <div class="section-heading">
         <div>
           <h2>Your tasks</h2>
-          <p>Track your progress and manage each item.</p>
+          <p>Track your progress and manage each item. Drag to reorder.</p>
         </div>
       </div>
 
@@ -94,9 +94,10 @@
       <div class="item-list" id="item-list">
 
         {% for item in items %}
-          <article class="item-card {% if item.is_done %}item-completed{% endif %}">
+          <article class="item-card {% if item.is_done %}item-completed{% endif %}" draggable="true" data-item-id="{{ item.pk }}">
 
             <div class="item-content">
+              <span class="drag-handle" title="Drag to reorder" style="cursor:grab;">⠿</span>
               <form method="post"
                     action="{% url 'item_toggle' todo_list.pk item.pk %}">
                 {% csrf_token %}
@@ -181,6 +182,20 @@
 </div>
 
 <script>
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== "") {
+    const cookies = document.cookie.split(";");
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + "=")) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
 document.addEventListener("DOMContentLoaded", function () {
   const tasks = document.querySelectorAll(".item-card");
   const completedTasks = document.querySelectorAll(
@@ -194,6 +209,41 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("total-task-count").textContent = total;
   document.getElementById("pending-task-count").textContent = pending;
   document.getElementById("completed-task-count").textContent = completed;
+
+  const listEl = document.getElementById("item-list");
+  let dragged = null;
+  listEl.addEventListener("dragstart", function (e) {
+    const card = e.target.closest(".item-card");
+    if (!card) return;
+    dragged = card;
+    e.dataTransfer.effectAllowed = "move";
+  });
+  listEl.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    const card = e.target.closest(".item-card");
+    if (!card || card === dragged) return;
+    const rect = card.getBoundingClientRect();
+    const after = (e.clientY - rect.top) > (rect.height / 2);
+    if (after) {
+      card.after(dragged);
+    } else {
+      card.before(dragged);
+    }
+  });
+  listEl.addEventListener("drop", function (e) {
+    e.preventDefault();
+    if (!dragged) return;
+    const order = Array.from(listEl.querySelectorAll(".item-card")).map(function (c) { return parseInt(c.dataset.itemId, 10); });
+    fetch("{% url 'item_reorder' todo_list.pk %}", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+      },
+      body: JSON.stringify({ order: order }),
+    });
+    dragged = null;
+  });
 });
 </script>
 {% endblock %}
