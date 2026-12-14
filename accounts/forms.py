@@ -9,7 +9,9 @@ DUPLICATE_EMAIL = "An account with that email already exists."
 class SignUpForm(UserCreationForm):
     class Meta:
         model = User
-        fields = ("email",)
+        fields = ("first_name", "email")
+        labels = {"first_name": "Name"}
+        widgets = {"first_name": forms.TextInput(attrs={"autocomplete": "given-name"})}
         error_messages = {"email": {"unique": DUPLICATE_EMAIL}}
 
     def clean_email(self):

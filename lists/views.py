@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from .forms import TodoListForm, ItemForm
@@ -16,11 +17,31 @@ def list_list(request):
     lists = TodoList.objects.filter(owner=request.user).order_by("-created_at")
     return render(request, "lists/list_list.html", {"lists": lists})
 
+def render_list_detail(request, todo_list, form):
+    items = todo_list.items.order_by("order", "created_at", "pk")
+    counts = items.aggregate(total=Count("pk"), completed=Count("pk", filter=Q(is_done=True)))
+    filter_value = request.GET.get("filter", "all")
+    if filter_value == "open":
+        items = items.filter(is_done=False)
+    elif filter_value == "done":
+        items = items.filter(is_done=True)
+    else:
+        filter_value = "all"
+
+    return render(request, "lists/list_detail.html", {
+        "todo_list": todo_list,
+        "items": items,
+        "form": form,
+        "filter_value": filter_value,
+        "total_count": counts["total"],
+        "completed_count": counts["completed"],
+        "open_count": counts["total"] - counts["completed"],
+    })
+
+
 @login_required
 def list_detail(request, list_id):
-    todo_list = get_list(request, list_id)
-    items = todo_list.items.order_by("order", "created_at")
-    return render(request, "lists/list_detail.html", {"todo_list": todo_list, "items": items, "form": ItemForm()})
+    return render_list_detail(request, get_list(request, list_id), ItemForm())
 
 @login_required
 def list_create(request):
@@ -60,7 +81,8 @@ def item_add(request, list_id):
         last_order = todo_list.items.order_by("-order").values_list("order", flat=True).first()
         item.order = (last_order + 1) if last_order is not None else 0
         item.save()
-    return redirect("list_detail", list_id=list_id)
+        return redirect("list_detail", list_id=list_id)
+    return render_list_detail(request, todo_list, form)
 
 @login_required
 def item_edit(request, list_id, item_id):
