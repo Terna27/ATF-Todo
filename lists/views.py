@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from .forms import TodoListForm, ItemForm
 from .models import TodoList, Item
+import json
 
 def get_list(request, list_id):
     return get_object_or_404(TodoList, pk=list_id, owner=request.user)
@@ -18,7 +19,7 @@ def list_list(request):
 @login_required
 def list_detail(request, list_id):
     todo_list = get_list(request, list_id)
-    items = todo_list.items.order_by("is_done", "created_at")
+    items = todo_list.items.order_by("order", "created_at")
     return render(request, "lists/list_detail.html", {"todo_list": todo_list, "items": items, "form": ItemForm()})
 
 @login_required
@@ -56,6 +57,8 @@ def item_add(request, list_id):
     if form.is_valid():
         item = form.save(commit=False)
         item.todo_list = todo_list
+        last_order = todo_list.items.order_by("-order").values_list("order", flat=True).first()
+        item.order = (last_order + 1) if last_order is not None else 0
         item.save()
     return redirect("list_detail", list_id=list_id)
 
@@ -82,3 +85,17 @@ def item_delete(request, list_id, item_id):
     item = get_item(request, list_id, item_id)
     item.delete()
     return redirect("list_detail", list_id=list_id)
+
+@login_required
+@require_POST
+def item_reorder(request, list_id):
+    todo_list = get_list(request, list_id)
+    try:
+        data = json.loads(request.body.decode("utf-8"))
+        ordered_ids = data.get("order", [])
+    except Exception:
+        ordered_ids = []
+    for position, item_id in enumerate(ordered_ids):
+        todo_list.items.filter(pk=item_id).update(order=position)
+    from django.http import JsonResponse
+    return JsonResponse({"ok": True})
