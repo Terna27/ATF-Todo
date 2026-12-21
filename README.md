@@ -52,6 +52,6 @@ If the live app has accounts or tasks, follow the [storage cutover steps](DOCS/s
 - **Email: lunen@gmail.com 
 - **Password: demopassword
 
-- DEMO video link https://drive.google.com/file/d/1GUJr60s9mfVSQyWQDf307zkBTMR8B1-S/view?usp=sharing
+- DEMO video link https://drive.google.com/file/d/1tcxwfW_hsTGbI9Mwb_qkI_PP7U1SE4ua/view?usp=sharing
 
 After signing in, open **ATF Warm-up Demo** to try completing or reopening a task.
