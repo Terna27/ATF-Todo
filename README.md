@@ -44,3 +44,14 @@ See the [integration handover](DOCS/integration-handover.md) for production smok
 Local development uses SQLite by default. Set `DATABASE_URL` to a PostgreSQL connection URL to store accounts, sessions, lists, and items together in PostgreSQL. On Render, use the managed database's internal URL and store it in the service environment. The startup script applies migrations and requires a mounted disk when using SQLite.
 
 If the live app has accounts or tasks, follow the [storage cutover steps](DOCS/storage-cutover.md) before switching databases.
+
+## Judge test account
+
+[Sign in to Cadre Todo](https://cadre-todo.onrender.com/login/)
+
+- **Email: lunen@gmail.com 
+- **Password: demopassword
+
+- DEMO video link https://drive.google.com/file/d/1GUJr60s9mfVSQyWQDf307zkBTMR8B1-S/view?usp=sharing
+
+After signing in, open **ATF Warm-up Demo** to try completing or reopening a task.
